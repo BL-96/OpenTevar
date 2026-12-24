@@ -1,0 +1,62 @@
+name: tests
+
+# Fast tests, then the slow ones: synthetic case and CASE0 from the shipped
+# geometry to the deck, compared with examples/CASE0/expected.json through the
+# structural fingerprint (tools/deck_fingerprint.py; the SHA-256 is printed as
+# information). No Abaqus and no VMTK here.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  pytest:
+    # Windows + pinned versions: the deck checksum in expected.json was made
+    # with them, and floating-point output can change with platform/versions.
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Install (core only, no GUI)
+        run: pip install numpy scipy pyvista vtk pytest pyflakes -c .github/constraints.txt
+      - name: Static check (pyflakes)
+        run: python -m pyflakes $(git ls-files '*.py')
+        shell: bash
+      - name: Fast tests
+        run: python -m pytest
+      - name: Slow tests (synthetic case, CASE0 to the deck)
+        run: python -m pytest -m slow
+      - name: Manual in sync with the code
+        run: python tools/make_manual.py --check
+
+  pytest-linux:
+    # What a stranger who clones the repository most likely has: Linux and
+    # the latest library versions, unpinned. The CASE0 deck is not
+    # byte-identical here (the SHA-256 line is informative), the structural
+    # fingerprint must match. A failure here and not on Windows is drift of
+    # a dependency: look at the fingerprint lines, not at the hash.
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install (core + VMTK, no GUI, latest versions)
+        # vmtk (pip wheels, Python >= 3.12) pins its vtk: the geometry phase
+        # of the README tutorial runs here, from the CASE0 STLs
+        run: pip install numpy scipy pyvista vtk pytest pyflakes vmtk
+      - name: Static check (pyflakes)
+        run: python -m pyflakes $(git ls-files '*.py')
+      - name: Fast tests
+        run: python -m pytest
+      - name: Slow tests (synthetic case, CASE0 to the deck)
+        run: python -m pytest -m slow
+      - name: CASE0 report (fingerprint + informative SHA-256)
+        run: python examples/CASE0/run_case0.py "$RUNNER_TEMP/case0"
+      - name: README tutorial (CASE0 from the STLs + endograft template)
+        run: python examples/CASE0/run_case0_template.py "$RUNNER_TEMP/tutorial"

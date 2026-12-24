@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "id": "endograft_template",
+  "manufacturer": "GENERIC",
+  "model": "ring-stent endograft template",
+  "catalog_code": "TEMPLATE-31-60",
+  "part_name": "STENT",
+  "has_graft": true,
+  "nominal_radius_mm": 15.66,
+  "crimped_radius_mm": 5.0,
+  "length_mm": 60.0,
+  "generator": "examples/devices/endograft_template/build_endograft_template.py",
+  "materials": {
+    "stent": "nitinol_superelastic (MAT_GORE)",
+    "graft": "fabric membrane (EPFTE)"
+  },
+  "sizing": {
+    "case": "CASE0",
+    "landing_zone": "60mm,120mm",
+    "landing_diameter_mm": 26.1,
+    "oversizing": 0.2
+  },
+  "geometry": {
+    "rings": 4,
+    "peaks_per_ring": 6,
+    "ring_height_mm": 11.0,
+    "wire_diameter_mm": 0.5,
+    "graft_thickness_mm": 0.1
+  },
+  "note": "Generic device, no manufacturer geometry. Expanded-only entry: files.crimped points to the expanded file; use --device-mode expanded (default). Proximal end at max Z.",
+  "files": {
+    "expanded": "device_expanded.inp",
+    "crimped": "device_expanded.inp",
+    "sutures": "sutures.json"
+  }
+}

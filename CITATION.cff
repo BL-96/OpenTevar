@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "OpenTevar: multi-patient virtual stent-graft deployment in the thoracic aorta"
+type: software
+authors:
+  - family-names: Battaglia
+    given-names: Luca
+license: MIT
+version: 1.1.0
+date-released: "2026-12-24"
+abstract: >-
+  From a patient's CT segmentation to an Abaqus/Explicit deck of thoracic
+  endograft deployment (TEVAR) in a dissected or aneurysmal aorta: geometry
+  front end, hexahedral wall and flap mesh, subroutine-free delivery as nodal
+  boundary conditions, device library, contact scheduling, GUI and CLI.
+repository-code: "https://github.com/BL-96/OpenTevar"
+keywords:
+  - TEVAR
+  - aortic dissection
+  - finite element analysis
+  - virtual stent-graft deployment
+  - Abaqus/Explicit
+  - aortic aneurysm
+  - AI agents

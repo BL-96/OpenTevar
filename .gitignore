@@ -1,0 +1,83 @@
+# ===== Heavy binaries / artefacts — do NOT version =====
+# Meshes and geometric data
+*.vtp
+*.vtu
+*.odb
+*.stl
+
+# Abaqus decks and meshes (large files, regenerable)
+*.inp
+# ...except the meshes of the example devices: they come from another repo
+# (Endograft_Precrimp) and CASE0 cannot be rebuilt here without them.
+!examples/devices/*/device_expanded.inp
+
+# Abaqus solver artefacts
+*.dat
+*.msg
+*.sta
+*.mdl
+*.stt
+*.res
+*.pac
+*.abq
+*.prt
+*.com
+*.env
+*.lck
+*.rpy
+*.rpy.*
+*.rec
+*.exception
+*.odb_f
+*.SMABulk
+*.log
+*.rpt
+*.simdir
+*.1
+*.2
+*.3
+
+# Output / run folders (regenerable)
+output/
+run/
+run_graft/
+results/
+# ...except the post-processing package at the root: it is code, not
+# output. Until the 2026-09-17 migration this rule kept it out.
+!/results/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.idea/
+
+# Exceptions: small/reference decks we want to track if needed
+# (uncomment if necessary)
+# !template_reference.inp
+
+# Hand-versioned run folders (run_v2..run_v8, run_fix, run_case, ...)
+# and pre-crimping stage scratch: they are regenerable from the .inp.
+run_*/
+precrimp_*/
+_archive/
+cases/*/run/
+cases/*/output/
+
+# Logs of tools/cleanup_workspace.py --apply
+cleanup_log_*.txt
+
+# Write-test marker on mounts
+.write_test_5
+
+# Test
+.pytest_cache/
+
+# CASE0 reference case: its surfaces and shipped geometry ARE inputs
+# (idealised aorta, no patient data). Outputs still go outside the repo.
+!examples/CASE0/**/*.stl
+!examples/CASE0/geom/*.vtp
+
+# Reference papers and personal documents kept next to the code: never versioned
+Support Literature/
+documentation/

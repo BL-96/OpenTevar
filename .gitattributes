@@ -1,0 +1,18 @@
+# Text files are stored with LF; the working copy uses the platform line ending.
+* text=auto
+
+# Geometry and decks are data: never convert their line endings (the CASE0
+# checksum and the VTK readers depend on the exact bytes).
+*.stl binary
+*.vtp -text
+*.vtu -text
+*.inp -text
+
+# Public snapshot (tools/publish_snapshot.sh: `git archive <tag>`): files that
+# stay in the private repository only. The maintainer's working rules (the
+# public, generic ones are AGENTS.md) and the release tooling that refers to
+# the private history.
+CLAUDE.md export-ignore
+docs/RELEASING.md export-ignore
+tools/publish_snapshot.sh export-ignore
+examples/devices/build_case0_devices.py export-ignore

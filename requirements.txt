@@ -1,0 +1,19 @@
+# OpenTevar — Python dependencies (>= 3.10)
+#
+# The geometry phase (STL -> centerlines) also needs VMTK, Python >= 3.12:
+#     pip install vmtk        (it pins vtk 9.6.2, which pyvista accepts)
+# Without it everything else runs, starting from shipped centerlines.
+
+# Core: preprocess, deploy, CLI
+numpy>=1.20
+scipy>=1.7
+pyvista>=0.40
+vtk>=9.0
+
+# GUI (not needed for tevar_case.py and master_pipeline.py)
+PyQt5>=5.15
+pyvistaqt>=0.11
+
+# Optional
+matplotlib>=3.5      # only the interactive viewer of the flap keypoints
+pytest>=7            # tests (python -m pytest)

@@ -1,0 +1,21 @@
+{
+  "title": "OpenTevar: multi-patient virtual stent-graft deployment in the thoracic aorta",
+  "upload_type": "software",
+  "description": "<p>From a patient's CT segmentation to an Abaqus/Explicit deck of thoracic endograft deployment (TEVAR) in the true lumen of a dissected aorta or in an aneurysmal aorta: geometry front end, structured hexahedral wall and flap mesh, subroutine-free delivery written as nodal boundary conditions, a parametric device library interface, contact scheduling, a GUI and a command line. Every line of the deck comes from versioned Python code. Ships an idealised dissected aorta (CASE0) with expected outputs.</p>",
+  "creators": [
+    {
+      "name": "Battaglia, Luca"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": [
+    "TEVAR",
+    "aortic dissection",
+    "aortic aneurysm",
+    "finite element analysis",
+    "virtual stent-graft deployment",
+    "Abaqus/Explicit",
+    "Python"
+  ]
+}

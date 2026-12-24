@@ -1,0 +1,29 @@
+{
+  "name": "2026-11_graft_release",
+  "note": "First campaign with graft_contact_scheme='release' as the default: the synthetic case with the example devices (robustness: same case, different device) and a patient run against its post-op CT. Replace every EDIT_ME path with the folders of your machine before 'build'.",
+  "defaults": {
+    "deploy_cfg": {}
+  },
+  "runs": [
+    {
+      "id": "synthetic_gore",
+      "builder": "synthetic",
+      "device": "GORE_like_3131100"
+    },
+    {
+      "id": "synthetic_relaypro",
+      "builder": "synthetic",
+      "device": "RELAYPRO_like_3030104"
+    },
+    {
+      "id": "patient_release",
+      "builder": "case",
+      "case_dir": "EDIT_ME/PATIENT01",
+      "pathology": "dissection",
+      "device_library": "EDIT_ME/EndograftLibrary/crimped/EDIT_ME",
+      "device_mode": "expanded",
+      "deploy_cfg": {},
+      "validate": true
+    }
+  ]
+}
